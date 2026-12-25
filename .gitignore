@@ -1,0 +1,11 @@
+.pio/
+.vscode/
+test/build/
+# The working floorplan (docs/floorplan.html is the published copy)
+floorplan/
+# Never commit a secret key
+*.key
+# Meshtastic, fetched by build.sh
+.meshtastic/
+# Built firmware: attach to a GitHub release instead
+firmware/

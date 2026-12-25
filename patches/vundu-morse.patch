@@ -1,0 +1,29 @@
+--- a/src/modules/Modules.cpp	2026-12-25 15:25:38.534177575 +0000
++++ b/src/modules/Modules.cpp	2026-12-25 15:25:38.548572875 +0000
+@@ -59,6 +59,7 @@
+ #include "modules/RepeatScalingModule.h"
+ #endif
+ #include "modules/TextMessageModule.h"
++#include "modules/VunduMorse/VunduMorseModule.h"
+ #if !MESHTASTIC_EXCLUDE_TRACEROUTE
+ #include "modules/TraceRouteModule.h"
+ #endif
+@@ -203,6 +204,7 @@
+     waypointModule = new WaypointModule();
+     geofenceModule = new GeofenceModule();
+ #endif
++    new VunduMorseModule();
+ #if !MESHTASTIC_EXCLUDE_TEXTMESSAGE
+     textMessageModule = new TextMessageModule();
+ #endif
+--- a/userPrefs.jsonc	2026-12-25 15:25:38.536533159 +0000
++++ b/userPrefs.jsonc	2026-12-25 15:25:38.548643343 +0000
+@@ -37,7 +37,7 @@
+   // "USERPREFS_CONFIG_LORA_IGNORE_MQTT": "true",
+   // "USERPREFS_CONFIG_LORA_CONFIG_OK_TO_MQTT": "false",
+   // "USERPREFS_LORA_TX_DISABLED": "1", // If set, forces config.lora.tx_enabled=false during lora bootstrap
+-  // "USERPREFS_CONFIG_LORA_REGION": "meshtastic_Config_LoRaConfig_RegionCode_US",
++  "USERPREFS_CONFIG_LORA_REGION": "meshtastic_Config_LoRaConfig_RegionCode_EU_868",
+   // "USERPREFS_CONFIG_OWNER_LONG_NAME": "My Long Name",
+   // "USERPREFS_CONFIG_OWNER_SHORT_NAME": "MLN",
+   // "USERPREFS_CONFIG_DEVICE_ROLE": "meshtastic_Config_DeviceConfig_Role_CLIENT", // Defaults to CLIENT. ROUTER*, and LOST AND FOUND roles are restricted.
